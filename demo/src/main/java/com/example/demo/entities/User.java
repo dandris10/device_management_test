@@ -13,7 +13,7 @@ import java.io.Serializable;
 import java.util.UUID;
 
 @Entity
-public class Person  implements Serializable{
+public class User  implements Serializable{
 
     private static final long serialVersionUID = 1L;
 
@@ -21,7 +21,7 @@ public class Person  implements Serializable{
     @GeneratedValue
     @UuidGenerator
     @JdbcTypeCode(SqlTypes.UUID)
-    private UUID id;
+    private UUID user_id;
 
     @Column(name = "name", nullable = false)
     private String name;
@@ -33,21 +33,21 @@ public class Person  implements Serializable{
     private int age;
 
 
-    public Person() {
+    public User() {
     }
 
-    public Person(String name, String address, int age) {
+    public User(String name, String address, int age) {
         this.name = name;
         this.address = address;
         this.age = age;
     }
 
     public UUID getId() {
-        return id;
+        return user_id;
     }
 
     public void setId(UUID id) {
-        this.id = id;
+        this.user_id = id;
     }
 
     public String getName() {
